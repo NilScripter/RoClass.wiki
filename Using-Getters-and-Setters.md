@@ -23,6 +23,5 @@ For example:
 
 ## Clarifications
 * After the "get" or "set", you must type the exact name of the property (for example, I have a property called dmg, you must type getdmg or setdmg)
-* You won't be able to access the values in the table
 
 ### Next Tutorial:[Public Values](https://github.com/NilScripter/RoClass/wiki/Public-Values)
