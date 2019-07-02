@@ -36,4 +36,6 @@ In the output of the above code snippet, it would say
 * Usually shown whenever trying to do behavior that is not recommended
 * Does not stop the current thread
 
-Now, you are ready to go onto class behaviors.
+Now, you are ready to use getters and setters
+
+### Next Tutorial: [Getters and Setters]()
