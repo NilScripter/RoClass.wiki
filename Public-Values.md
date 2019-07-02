@@ -29,7 +29,7 @@ To make values public, you must do `class.foo = bar`
 ## Clarifications
 * Since this feature uses the `__newindex` metamethod, you must do `class[VALUE_NAME] = VALUE`
 * The buy method does not have the buying logic.  It only prints the price
-* Since the function is considered outside of the class, you must use getters and setters to access the values.
+* Since the method is considered outside of the class, you must use getters and setters to access the private values.
 
 ## Without Getters and Setters
 Let us create the same product class without getters and setters
