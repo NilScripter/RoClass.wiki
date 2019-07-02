@@ -17,7 +17,7 @@ Here, we will be creating a class.
 
 ## Private Values
 
-Like said before, anything in the table is private, meaning you cannot access these values.
+Like said before, anything in the table parameter is private, meaning you cannot access these values.
 
     -- assuming you have the above code written
     print(class.someRandomValue)
