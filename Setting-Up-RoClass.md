@@ -1,3 +1,6 @@
+## Summary
+In this page, you will learn how to get the RoClass module.
+
 ## Setting up RoClass
 
 To set up RoClass, you can either do
