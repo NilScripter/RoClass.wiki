@@ -24,7 +24,7 @@ Like said before, anything in the table parameter is private, meaning you cannot
 
 ## Determining RoClass errors
 In the output(after executing the above code snippet), it would say
-#### [ROCLASS ERROR] Cannot access someRandomValue, a private value of a class")
+#### [ROCLASS ERROR] Cannot access someRandomValue, a private value of a class
 
 ### [ROCLASS ERROR]
 * An error from the RoClass module itself
