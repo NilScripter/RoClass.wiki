@@ -23,7 +23,7 @@ Like said before, anything in the table parameter is private, meaning you cannot
     print(class.someRandomValue)
 
 ## Determining RoClass errors
-In the output of the above code snippet, it would say
+In the output(after executing the above code snippet), it would say
 #### [ROCLASS ERROR] Cannot access " .. index .. ", a private value of a class")
 
 ### [ROCLASS ERROR]
