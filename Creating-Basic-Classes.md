@@ -38,4 +38,4 @@ In the output of the above code snippet, it would say
 
 Now, you are ready to use getters and setters
 
-### Next Tutorial: [Getters and Setters]()
+### Next Tutorial: [Getters and Setters](https://github.com/NilScripter/RoClass/wiki/Using-Getters-and-Setters)
