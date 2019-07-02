@@ -5,6 +5,7 @@ First of all, thank you for taking the time to read this wiki and learning how t
 * classes
 * getters/setters
 * inheritance
+* public and private and their differences
 
 ## Uses
 You can only use this in Roblox, however, this could have some applications outside of roblox
