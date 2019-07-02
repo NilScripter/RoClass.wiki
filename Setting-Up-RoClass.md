@@ -18,7 +18,7 @@ To set up RoClass, you can either do
 Now, you are ready to use RoClass.
 
 
-### Next Tutorial: https://github.com/NilScripter/RoClass/wiki/Creating-Basic-Classes
+### Next Tutorial: [Creating Basic Classes](https://github.com/NilScripter/RoClass/wiki/Creating-Basic-Classes)
 
 
 
