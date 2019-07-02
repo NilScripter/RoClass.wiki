@@ -12,7 +12,7 @@ Here, we will be creating a class.
 
 ### Some clarifications
 * `RoClass.new {}` is the same thing as `RoClass.new({})`
-* Anything inside the table is considered private 
+* Anything inside the dictonary is considered private 
 * The class already has a `.new` constructor created
 
 ## Private Values
