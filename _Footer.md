@@ -1,1 +1,0 @@
-Next Tutorial: [Setting Up RoClass](https://github.com/NilScripter/RoClass/wiki/Setting-Up-RoClass)
