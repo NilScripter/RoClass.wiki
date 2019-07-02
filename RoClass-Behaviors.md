@@ -63,4 +63,9 @@ For example:
     local object = class.new(5) -- new in _classBehavior is called and you passed the 'num' parameter
  
 ## init
-This function is called before the `new` function.  Its first argument is `self`, like said before, the dictionary you pass to `RoClass.new`.
+This function is called before the `new` function.  Its first argument is `self`, like said before, the dictionary you pass to `RoClass.new`.  You can't add any extra parameters to this function.
+
+## className
+className is a string.  This is meant to help you debug your code.  Whenever you see RoClass errors, you will see which class it is coming from, thanks to className
+
+### Next Tutorial: [Inheritance]()
