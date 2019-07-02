@@ -19,7 +19,7 @@ To make values public, you must do `class.foo = bar`
     end
 
 
-## Reasons to make this public
+## Reasons to make this method public
 * We want another class (maybe a customer) to be able to buy items
 * Using get and set methods are redundant.  You don't need to replace the buy method, and you don't need to do getbuy() to call it
 
