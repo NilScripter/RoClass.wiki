@@ -30,4 +30,4 @@ To make values public, you must do `class.foo = bar`
 
 Now, you are able to use class behaviors.
 
-### Next Tutorial: [Class Behaviors]() 
+### Next Tutorial: [Class Behaviors](https://github.com/NilScripter/RoClass/wiki/RoClass-Behaviors) 
