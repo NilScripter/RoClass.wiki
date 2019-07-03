@@ -31,8 +31,8 @@ To make values public, you must do `class.foo = bar`
 * The buy method does not have the buying logic.  It only prints the price
 * Since the method is considered outside of the class, you must use getters and setters to access the private values.
 
-## Without Getters and Setters
-Let us create the same product class without getters and setters
+## Without Public Values
+Let us create the same product class without public values.
 
     local product 
     product = RoClass.new {
