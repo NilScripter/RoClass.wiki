@@ -158,4 +158,4 @@ For example:
 ## className
 className is a string.  This is meant to help you debug your code.  Whenever you see RoClass errors, you will see which class it is coming from, thanks to className
 
-### Next Tutorial: [Inheritance]()
+### Next Tutorial: [Inheritance](https://github.com/NilScripter/RoClass/wiki/Inheritance)
