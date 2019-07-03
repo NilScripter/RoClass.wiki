@@ -32,5 +32,31 @@ Let's create objects
     print(newAlien.getprivateValue()) -- Doesn't work
     print(newAlien.publicValue) -- Works
 
-To make values by the superclass accessible to the subclass, you must make them public.  Unfortunatley, there is no way to create protected values.
+To make values by the superclass accessible to the subclass, you must make them public.  Unfortunately, there is no way to create protected values.
+
+## Alternatives to Inheritance
+The one major caveat to RoClass inheritance is that you cannot create protected values, which can be useful in development with classes.
+
+Let's take the same example and try not using inheritance
+    
+    local livingBeing = RoClass.new {
+        privateValue = "this is a private value";
+    }
+
+    livingBeing.publicValue = "this is a public value";
+
+    local alien = RoClass.new {
+       UFO = workspace.Baseplate; -- Let's assume you have Baseplate in the Workspace service
+    }
+    alien.livingBeingObject = livingBeing.new()
+    
+    local newAlien = alien.new()
+    print(newAlien.getUFO())
+
+    print(newAlien.livingBeingObject.getprivateValue()) -- works since we have direct access to the livingBeing object
+    print(newAlien.livingBeingObject.publicValue)
+
+
+
+    
     
