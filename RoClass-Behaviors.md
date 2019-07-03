@@ -50,7 +50,7 @@ This class behavior is used to do inheritance, which will be explained later
 
 ## beforeGet
 A function called before a getter function.  This function takes one argument: the property in which you are getting
-You should use this function whenever you need to.  You can return a boolean, which states whether you can use getters. You must manually check if you are getting `_classBehavior`
+You should use this function whenever you need to.  You can return a boolean, which states whether you can use getters. You do not need to manually check if you are getting `_classBehavior`
 
 Let's say we have a vault.  Let's also say we have a criminal class.  We don't want our criminal to access the vault.  Assume that the criminals are the only people to be able to manipulate with this vault.
 
@@ -62,10 +62,6 @@ First, we need to disable getting what is inside our vault.  Our criminals could
 
         _classBehavior = {
             beforeGet = function(property)
-                if property == "_classBehavior then
-                    return false -- We don't want the criminals to modify 'beforeGet'
-                end
-
                 if property == "Items" then
                    return false -- The criminals are getting our items, don't let them
                 end
@@ -79,11 +75,11 @@ First, we need to disable getting what is inside our vault.  Our criminals could
     print(bankVault.getItems()) -- Doesn't work since we disabled getting the vault's items
 
 ## beforeSet
-A function called before a setter function.  This function takes three arguments: the property in which you are setting, the old value, and the new value. You can return a boolean, which states whether you can the setter on a property. You must manually check if you are setting `_classBehavior`.
+A function called before a setter function.  This function takes three arguments: the property in which you are setting, the old value, and the new value. You can return a boolean, which states whether you can the setter on a property. You don't have to manually check if you are setting `_classBehavior`.
 
 Let's say we have a person class.  We also want to modify the age.  First, we need to think of some properties that come with it.
 
-* `type(Age)` must be a number (although we can let strictValidation do that for us)
+* `typeof(Age)` must be a number (although we can let strictValidation do that for us)
 * The `newAge - previousAge` must be equal to 1
 * The current day must be the same day as the person's birthday
 
@@ -95,10 +91,6 @@ Let's say we have a person class.  We also want to modify the age.  First, we ne
         Birthday = "";
         _classBehavior = {
             beforeSet = function(property, oldValue, newValue)
-               if property == "_classBehavior" then
-                  return false
-               end
-
                if property == "Age" then
                   if not type(newValue) == type(oldValue) then
                      return false
