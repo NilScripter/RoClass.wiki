@@ -30,6 +30,7 @@ To make values public, you must do `class.foo = bar`
 * Since this feature uses the `__newindex` metamethod, you must do `class[VALUE_NAME] = VALUE`
 * The buy method does not have the buying logic.  It only prints the price
 * Since the method is considered outside of the class, you must use getters and setters to access the private values.
+* You cannot directly call getters and setters from the class, however, with the power of the implicit `self` argument, you can use getters and setters
 
 ## Without Public Values
 Let us create the same product class without public values.
@@ -44,12 +45,9 @@ Let us create the same product class without public values.
 
     local newProduct = product.new()
     newProduct.setPrice(50)
-    newProduct.getbuy()()
+    newProduct.getbuy()(newProduct)
 
 ## Downsides
 * You must use a `getbuy` function, which doesn't make your code look readable
 * You can set the buy function, which you shouldn't be able to do
-
-Now, you are able to use class behaviors.
-
-### Next Tutorial: [Class Behaviors](https://github.com/NilScripter/RoClass/wiki/RoClass-Behaviors) 
+* You must always 'fill in' the self parameter since it is not a method
