@@ -9,6 +9,7 @@ Here, we will be creating a class.
     local class = RoClass.new {
         someRandomValue = 5;
     }
+    local object = class.new()
 
 ### Some clarifications
 * `RoClass.new {}` is the same thing as `RoClass.new({})`
@@ -20,7 +21,7 @@ Here, we will be creating a class.
 Like said before, anything in the table parameter is private, meaning you cannot access these values.
 
     -- assuming you have the above code written
-    print(class.someRandomValue)
+    print(object.someRandomValue)
 
 ## Determining RoClass errors
 In the output(after executing the above code snippet), it would say
@@ -36,6 +37,7 @@ In the output(after executing the above code snippet), it would say
 * Usually shown whenever trying to do behavior that is not recommended
 * Does not stop the current thread
 
-Now, you are ready to use getters and setters
-
-### Next Tutorial: [Getters and Setters](https://github.com/NilScripter/RoClass/wiki/Using-Getters-and-Setters)
+### [ROCLASS BETA]
+* A warning from the RoClass module itself
+* Shown whenever using the beta RoClass
+* Does not stop the current thread
