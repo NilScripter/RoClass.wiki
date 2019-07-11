@@ -18,10 +18,5 @@ To set up RoClass, you can either do
 2. Open Roblox Studio
 3. call require with the model's ID as its parameter
 
-Now, you are ready to use RoClass.
-
-
-### Next Tutorial: [Creating Basic Classes](https://github.com/NilScripter/RoClass/wiki/Creating-Basic-Classes)
-
 
 
