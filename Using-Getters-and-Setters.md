@@ -22,6 +22,21 @@ For example:
     goblin.setHealth(100)
 
 ## Clarifications
-* After the "get" or "set", you must type the exact name of the property (for example, I have a property called dmg, you must type getdmg or setdmg)
+* After the `get` or `set`, you must type the exact name of the property (for example, I have a property called dmg, you must type getdmg or setdmg)
 
-### Next Tutorial:[Public Values](https://github.com/NilScripter/RoClass/wiki/Public-Values)
+## Editing Getter and Setter starters
+RoClass has a handy property called `Getter` and `Setter`.  These properties handle which word you want to use before using a getter or setter.
+
+For example:
+    RoClass.Getter = "Get"
+    RoClass.Setter = "Set"
+
+    local class = RoClass.new {SomeValue = 10;}
+    local object = class.new()
+    print(object.GetSomeValue()) -- Now, you must write 'Get', not 'get'
+    object.SetSomeValue(15) -- Now, you must write 'Set', not 'set'
+
+## Tips
+* Only override these properties once
+* Stay consistent with your getter and setter names
+* Instead of overriding through scripts, you could manually override it through the `RoClass`module
