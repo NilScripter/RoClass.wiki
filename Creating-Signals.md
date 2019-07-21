@@ -26,27 +26,25 @@ Takes all events, calls their functions with the arguments from the `Signal:Fire
 Removes all the information in our `Signal` class.  You can also do `Signal:destroy()`
 
 ## Creating Changed Events
-Using the `beforeSet`, we can detect whenever our property has changed.  We can combine signals with `beforeSet` to achieve changed events.
+Using the `BeforeSet`, we can detect whenever our property has changed.  We can combine signals with `BeforeSet` to achieve changed events.
 
 ## Example Code
-Here, we are creating class with a private value called Value.  Whenever Value changes, we call the `Signal:Fire` method
+Here, we are creating a class with a private value called Value.  Whenever Value changes, we call the `Signal:Fire` method
 
-     local valueChanged = RoClass.Signal.new()
-     local class = RoClass.new {
-         _classBehavior = {
-             beforeSet = function(property, oldValue, newValue)
-                 if property == "Value" then
-                    valueChanged:Fire(newValue)
-                end
+    local class = RoClass:Extend()
+    function class:BeforeSet(property, oldValue, newValue)
+       if property == "Value" then
+          class.ValueChanged:Fire(newValue)
+       end
 
-                return true
-             end
-         }
-
-         Value = 0;
-     }
+       return true
+     end
+      
+     class:SetPrivateProperties({
+        Value = 0;
+     })
     
-    class.ValueChanged = valueChanged
+    class.ValueChanged = RoClass.Signal.new()
 
     local object = class.new()
     object.ValueChanged:Connect(function(newValue)
@@ -55,11 +53,10 @@ Here, we are creating class with a private value called Value.  Whenever Value c
 
     object.setValue(5)
 
-Output
+Output:
 **5 from ValueChanged Signal**
 
 ## Tips
-* Using beforeSet and Signals, you can make Changed events
+* Using BeforeSet and Signals, you can make Changed events
 * Before using while loops with classes, think whether you can use signals
-* Put your signals outside of your class (like in the example), then make it a public value of a class
 * Make your signals public values.  It looks nicer that way
