@@ -9,11 +9,12 @@ ReadOnly properties are properties you can get (or read), but you cannot set the
 
 ## Using `:Lock` and `:ReadOnly`
 
-    local class = RoClass.new {
+    local class = RoClass:Extend()
+    class:SetPrivateValues({
         LockedValue = "You cannot access me";
         ReadOnlyValue = "You can access me, but you can't change me";
         MutableValue = "You can access me and change me";
-    }
+    })
 
     class:Lock("LockedValue") -- In ':Lock' you pass a string which states which property you want to lock
     class:ReadOnly("ReadOnlyValue") -- In ':ReadOnly' you pass a string which states which property you want to make readonly
@@ -32,6 +33,5 @@ ReadOnly properties are properties you can get (or read), but you cannot set the
 * Whenever setting a readonly or locked value, always wrap it in `pcall` since the behavior may change.  It may throw a RoClass error
 * If you only use a value internally (in your class only), you should probably lock it
 * If you don't want a value in your class to change, you should probably make it readonly
-* Wrap `locked` and `readonly` values' setters in `pcall` since this behavior may change.
-* You should be avoiding cases like the example above
+* You should be avoiding cases like the example above. You should know which properties you are locking or making readonly.
     
