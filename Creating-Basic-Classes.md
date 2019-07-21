@@ -1,31 +1,37 @@
 ## Summary
-In this page, you will learn how to create basic classes.  You will *NOT* learn how to modify any behavior yet.
+In this page, you will learn how to create basic classes.
 
 ## Creating Classes
-
 Here, we will be creating a class.
 
     local RoClass = require(game.ReplicatedStorage.RoClass)
-    local class = RoClass.new {
-        someRandomValue = 5;
-    }
+    local class = RoClass:Extend()
+    class:SetPrivateProperties({
+        SomeRandomValue = 5;
+    })
+
     local object = class.new()
 
-### Some clarifications
-* `RoClass.new {}` is the same thing as `RoClass.new({})`
-* Anything inside the dictonary is considered private 
-* The class already has a `.new` constructor created
+## Explanation
+On the first line of our snippet, we are requiring RoClass.
+The second line will call the `RoClass:Extend` method. This method is used to create a class.
+On the third line, we are calling a method of the extended class called `class:SetPrivateProperties`.  This method takes a dictionary parameter. In the dictionary, you can put values.
+On the final line, we are calling `class.new`.  It will create an object of our extended class.
+
+* Any value in the dictionary parameter of `class:SetPrivateProperties` is considered private 
+* RoClass internally sets up the `new` constructor for you
 
 ## Private Values
-
-Like said before, anything in the table parameter is private, meaning you cannot access these values.
+Like said before, anything in the table parameter is private, meaning you cannot access these values directly from the class.
 
     -- assuming you have the above code written
-    print(object.someRandomValue)
+    print(object.SomeRandomValue)
 
 ## Determining RoClass errors
 In the output(after executing the above code snippet), it would say
-#### [ROCLASS ERROR] Cannot access someRandomValue, a private value of a class
+#### [ROCLASS ERROR] Cannot access SomeRandomValue, a private value of a class
+
+There are three errors: `[ROCLASS ERROR]`, `[ROCLASS DEPRECATION]`, and `[ROCLASS BETA]`
 
 ### [ROCLASS ERROR]
 * An error from the RoClass module itself
@@ -34,7 +40,7 @@ In the output(after executing the above code snippet), it would say
 
 ### [ROCLASS DEPRECATION]
 * A warning from the RoClass module itself
-* Usually shown whenever trying to do behavior that is not recommended
+* Usually shown whenever trying to access values that are not maintained or recommended
 * Does not stop the current thread
 
 ### [ROCLASS BETA]
