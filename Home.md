@@ -1,4 +1,4 @@
-## Welcome to the RoClass wiki!
+## Welcome!
 First of all, thank you for taking the time to read this wiki and learning how to use RoClass.  It means a lot to me.
 
 ## What you should know
