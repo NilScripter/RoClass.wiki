@@ -25,10 +25,10 @@ Including modifying `:AfterClassCreated`, you can modify the constructor name us
 ## Implementation
 ``` lua
 local class = RoClass:Extend()
-class:SetConstructorName("Extend") -- let's use RoClass's constructor
+class:SetConstructorName("Extend") -- let's use RoClass's constructor name
 
 -- You can't call .new anymore since you changed the ConstructorName
-local object = class.Extend() -- You can do ':' or '.'
+local object = class.Extend()
 ```
 ## Init
 This function is called before the `AfterClassCreated` method.  Its first (implicit) argument is `self`, the dictionary you pass to `RoClass:SetPrivateProperties`.  You can't add extra parameters to this function.
