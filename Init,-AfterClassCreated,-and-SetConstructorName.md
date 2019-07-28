@@ -1,5 +1,5 @@
 ## Summary
-In this page, you will learn how to use `Init` and `AfterClassCreated` to modify your class.
+In this page, you will learn how to use `Init` to change your initializer function, use `AfterClassCreated` to modify the arguments passed to your constructor, and use `SetConstructorName` to change your constructor name.
 
 ## AfterClassCreated
 This function is called whenever you are constructing a class.  The first (implicit) argument is `self`, which is the dictionary you pass to `RoClass:SetPrivateProperties`.  You can infinitely add arguments, as long as you pass them whenever constructing the class.
