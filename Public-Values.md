@@ -7,22 +7,21 @@ In this page, you will learn how to make values accessible inside and outside of
 
 ## Making Values Public
 To make values public, you must use dot notation. (for example `class.foo = bar`).  You can also make values public another way: `function class:foo() end`
-
-    local RoClass = require(game.ReplicatedStorage.RoClass)
-    local product = RoClass:Extend()
-    product:SetPrivateProperties({
-        Price = 0;
-    })
+``` lua
+local product = RoClass:Extend()
+product:SetPrivateProperties({
+   Price = 0;
+})
     
-    function product:buy()
-       -- buy logic
-       print("Price:", self.getPrice()) 
-    end
+function product:buy()
+   -- buy logic
+   print("Price:", self.getPrice()) 
+end
 
-    local newProduct = product.new()
-    newProduct.setPrice(50)
-    newProduct:buy()
-
+local newProduct = product.new()
+newProduct.setPrice(50)
+newProduct:buy()
+```
 ## Reasons to make this method public
 * We want another class (maybe a customer) to be able to buy items
 * Using get and set methods are redundant.  You don't need to replace the buy method, and you don't need to do `getbuy()` to call it
@@ -34,19 +33,19 @@ To make values public, you must use dot notation. (for example `class.foo = bar`
 
 ## Without Public Values
 Let us create the same product class without public values.
+``` lua
+local product = RoClass:Extend() 
+product:SetPrivateValues({
+   Price = 0;
+   Buy = function(self) -- using this ugly notation (with self) whenever you can have a clean `:` syntax
+       print("Price:", self.getPrice()) 
+   end
+})
 
-    local product = RoClass:Extend() 
-    product:SetPrivateValues({
-        Price = 0;
-        Buy = function(self)
-            print("Price:", self.getPrice()) 
-        end
-    })
-
-    local newProduct = product.new()
-    newProduct.setPrice(50)
-    newProduct.getBuy()(newProduct)
-
+local newProduct = product.new()
+newProduct.setPrice(50)
+newProduct.getBuy()(newProduct)
+```
 ## Downsides
 * You must use a `getBuy` function, which doesn't make your code look readable
-* You must always 'fill in' the self parameter since it is not a method
+* You must always 'fill in' the implicit self parameter
