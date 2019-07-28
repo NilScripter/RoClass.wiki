@@ -3,14 +3,14 @@ In this page, you will learn how to create basic classes.
 
 ## Creating Classes
 Here, we will be creating a class.
+``` lua
+local class = RoClass:Extend()
+class:SetPrivateProperties({
+   SomeRandomValue = 5;
+})
 
-    local RoClass = require(game.ReplicatedStorage.RoClass)
-    local class = RoClass:Extend()
-    class:SetPrivateProperties({
-        SomeRandomValue = 5;
-    })
-
-    local object = class.new()
+local object = class.new()
+```
 
 ## Explanation
 On the first line of our snippet, we are requiring RoClass.
@@ -23,10 +23,10 @@ On the final line, we are calling `class.new`.  It will create an object of our 
 
 ## Private Values
 Like said before, anything in the table parameter is private, meaning you cannot access these values directly from the class.
-
-    -- assuming you have the above code written
-    print(object.SomeRandomValue)
-
+```lua
+-- assuming you have the above code written
+print(object.SomeRandomValue)
+```
 ## Determining RoClass errors
 In the output(after executing the above code snippet), it would say
 #### [ROCLASS ERROR] Cannot access SomeRandomValue, a private value of a class
