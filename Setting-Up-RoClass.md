@@ -10,6 +10,9 @@ To set up RoClass, you can either do
 2. Open Roblox Studio
 3. Create a ModuleScript in ReplicatedStorage. Name it "RoClass"
 4. Remove any code inside it and paste
+5. Copy Code in Signal.lua
+6. Create ModuleScript under RoClass and call it "Signal"
+7. Remove code inside and paste code
 
 ## OR
 
@@ -17,6 +20,3 @@ To set up RoClass, you can either do
 1. Get the RoClass model
 2. Open Roblox Studio
 3. call require with the model's ID as its parameter
-
-
-
