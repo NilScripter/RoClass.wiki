@@ -1,67 +1,62 @@
 ## Summary
-In this page, you will learn how to make your class inherit from another class.  In addition, you will learn an alternative to inheritance.
+In this page, you will learn how to make your class inherit from another class.  Also, you will learn an alternative to inheritance.
 
 ## Using Inheritance
 First, we must create two classes.
-In this example, we are creating a living being class.  Then, we are creating an alien class. In this case,
+In this example, we are creating a `livingBeing` class.  Then, we are creating an alien class. In this case,
 the `livingBeing` is the super class of the `alien` class
+``` lua
+local livingBeing = RoClass:Extend()
+livingBeing:SetPrivateProperties({
+   Secret = "this is a private value";
+})
 
-    local livingBeing = RoClass:Extend()
-    livingBeing:SetPrivateProperties({
-        Secret = "this is a private value";
-    })
+livingBeing.publicValue = "this is a public value";
 
-    livingBeing.publicValue = "this is a public value";
-
-    local alien = RoClass:Extend()
-    alien:SetClassBehavior({
-      inheritClass = livingBeing;
-    })
-    alien:SetPrivateProperties({
-       UFO = workspace.Baseplate; -- Let's assume you have Baseplate in the Workspace service
-    })
-
-You may also notice that we have an `inheritClass` value in our alien class.
+local alien = RoClass:Extend()
+alien:SetPrivateProperties({
+  UFO = workspace.Baseplate; -- Let's assume you have Baseplate in the Workspace service
+})
+alien:InheritClass(livingBeing)
+```
+You may also notice that we called the `InheritClass` method.
 Let's create objects
-
-    local newLivingBeing = livingBeing.new()
-    print(livingBeing.getSecret())
-    print(livingBeing.publicValue)
+``` lua
+local newLivingBeing = livingBeing.new()
+print(livingBeing.getSecret())
+print(livingBeing.publicValue)
     
-    local newAlien = alien.new()
-    print(newAlien.getUFO())
+local newAlien = alien.new()
+print(newAlien.getUFO())
 
-    print(newAlien.getSecret()) -- Doesn't work
-    print(newAlien.publicValue) -- Works
-
-To make values by the superclass accessible to the subclass, you must make them public.  Unfortunately, there is no way to create protected values.
+print(newAlien.getSecret()) -- Doesn't work
+print(newAlien.publicValue) -- Works
+```
+To make values by the superclass accessible to the subclass, you must make them public.  Unfortunately, there is no way to create protected values right now (which will be added soon).
 
 ## Alternatives to Inheritance
 The one major caveat to RoClass inheritance is that you cannot create protected values, which can be useful in development with classes.
 
-Let's take the same example and try not using inheritance
+Let's take the same example and not use inheritance
+``` lua 
+local livingBeing = RoClass:Extend()
+livingBeing:SetPrivateProperties({
+   privateValue = "this is a private value";
+})
+
+livingBeing.publicValue = "this is a public value";
+
+local alien = RoClass:Extend()
+alien:SetPrivateProperties({
+   UFO = workspace.Baseplate; -- Let's assume you have Baseplate in the Workspace service
+})
+
+alien.livingBeingObject = livingBeing.new()
     
-    local livingBeing = RoClass:Extend()
-    livingBeing:SetPrivateProperties({
-        privateValue = "this is a private value";
-    })
+local newAlien = alien.new()
+print(newAlien.getUFO())
 
-    livingBeing.publicValue = "this is a public value";
-
-    local alien = RoClass:Extend()
-    alien:SetPrivateProperties({
-       UFO = workspace.Baseplate; -- Let's assume you have Baseplate in the Workspace service
-    })
-
-    alien.livingBeingObject = livingBeing.new()
-    
-    local newAlien = alien.new()
-    print(newAlien.getUFO())
-
-    print(newAlien.livingBeingObject.getSecret()) -- works since we have direct access to the livingBeing object
-    print(newAlien.livingBeingObject.publicValue)
-
-
-
-    
-    
+-- we can call getters and setters on our super class since we have the class itself as a property.
+print(newAlien.livingBeingObject.getSecret()) -- works since we have direct access to the livingBeing object
+print(newAlien.livingBeingObject.publicValue)  
+```
