@@ -21,7 +21,7 @@ class:SetLocked("LockedValue") -- In ':SetLocked' you pass a string which states
 class:SetReadOnly("ReadOnlyValue") -- In ':SetReadOnly' you pass a string which states which property you want to make readonly
 
 local object = class.new()
-print(object.getLockedValue()) -- nil
+pcall(print, object.getLockedValue()) -- nil
 pcall(object.setLockedValue, "Haha!") -- Nothing happens
     
 print(object.getReadOnlyValue()) -- "You can access me, but you can't change me"
