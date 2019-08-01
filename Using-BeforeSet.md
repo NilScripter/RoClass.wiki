@@ -6,12 +6,13 @@ In this page, you will learn how to utilize `Class:BeforeSet` to secure your cla
 
 Let's say we have a person class.  We also want to modify the age.  First, we need to think of some properties that come with it.
 
-* `typeof(Age)` must be a number
+* `typeof(newAge)` must be a number
+* `typeof(oldAge)` must be equal to `typeof(newAge)`
 * `newAge - previousAge` must be equal to 1
 * The current day must be the same as the person's birthday
 
 ``` lua     
-local currentDay = "07/02/2019"
+local currentDay = "07/02/19" -- mm:dd:yy (month/day/year)
 
 local person = RoClass:Extend()
 person:SetPrivateValues({
