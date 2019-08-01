@@ -5,6 +5,7 @@ You will learn to utilize RoClass's `Signal` class.  You will also learn how to 
 You can use the Signal module by doing `RoClass.Signal` (this is quite different from `require(RoClass.Signal)` since Signal is a value of the RoClass class)
 
 ## Signal Functions/Methods
+The following is the API for Signal:
 
 ### Signal.new
 The constructor for the Signal class.  Creates a new signal. Internally does metatable OOP.
@@ -29,7 +30,7 @@ Takes all events, calls their functions with the arguments from this method onto
 Removes all the information in our `Signal` class.  You can also do `Signal:destroy()`
 
 ## Creating Changed Events
-Using the `BeforeSet` method, we can detect whenever a property has changed.  We can combine signals with `BeforeSet` to achieve changed events.
+Using the `BeforeSet` method, we can detect whenever a property has changed.  We can combine signals with `BeforeSet` to achieve changed events (If you don't know how to use BeforeSet, here is a tutorial on it: [BeforeSet](https://github.com/NilScripter/RoClass/wiki/Using-BeforeSet)).
 
 ## Example Code
 Here, we are creating a class with a private value called 'Value'.  Whenever Value changes, we call the `Signal:Fire` method
