@@ -36,9 +36,9 @@ Here, we are creating a class with a private value called 'Value'.  Whenever Val
 ``` lua
 local function changedEvent(class, eventName, propertyChanging)
    function class:BeforeSet(property, oldValue, newValue)
-      if property == propertyChanging then
-          class[eventName]:Fire(newValue)
-      end
+       if property == propertyChanging then
+           class[RoClass.Getter .. property]:Fire(newValue)
+       end
 
        return true
     end
