@@ -1,4 +1,4 @@
-## Tutorials
+## Main Tutorials
 
 * [Setting Up RoClass](https://github.com/NilScripter/RoClass/wiki/Setting-Up-RoClass)
 * [Creating Basic Classes](https://github.com/NilScripter/RoClass/wiki/Creating-Basic-Classes)
